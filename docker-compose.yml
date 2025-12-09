@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: phone_station_db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: phone_station
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data  # Прокидання папки для збереження даних
+
+  adminer:
+    image: adminer
+    container_name: phone_station_admin
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
